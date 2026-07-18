@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "wordpressVersion": {
+      "type": "string"
+    },
+    "phpVersion": {
+      "type": "string"
+    },
+    "elementorVersion": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "elementorActive": {
+      "type": "boolean"
+    },
+    "v3Containers": {
+      "type": "boolean"
+    },
+    "atomicV4Active": {
+      "type": "boolean"
+    },
+    "supported": {
+      "type": "boolean"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "widgets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "heading",
+          "text-editor",
+          "image",
+          "button",
+          "divider",
+          "spacer",
+          "icon",
+          "icon-list"
+        ]
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "content_width",
+          "flex_direction",
+          "flex_wrap",
+          "justify_content",
+          "align_items",
+          "gap",
+          "width",
+          "min_height",
+          "padding",
+          "button_padding",
+          "margin",
+          "position",
+          "z_index",
+          "background_background",
+          "background_color",
+          "background_image",
+          "background_position",
+          "background_size",
+          "background_color_b",
+          "background_gradient_type",
+          "background_gradient_angle",
+          "background_gradient_position",
+          "background_overlay_background",
+          "background_overlay_color",
+          "background_overlay_opacity",
+          "border_border",
+          "border_width",
+          "border_color",
+          "border_radius",
+          "opacity",
+          "title",
+          "header_size",
+          "align",
+          "typography_typography",
+          "typography_font_family",
+          "typography_font_size",
+          "typography_font_weight",
+          "typography_line_height",
+          "typography_letter_spacing",
+          "text_color",
+          "editor",
+          "text",
+          "link",
+          "image",
+          "image_size",
+          "space",
+          "selected_icon",
+          "icon_list",
+          "html_tag"
+        ]
+      }
+    },
+    "maxUploadBytes": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "wordpressVersion",
+    "phpVersion",
+    "elementorVersion",
+    "elementorActive",
+    "v3Containers",
+    "atomicV4Active",
+    "supported",
+    "reasons",
+    "widgets",
+    "controls",
+    "maxUploadBytes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "changes": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "expectedImprovement": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "changes",
+    "expectedImprovement",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "property": {
+          "type": "string",
+          "enum": [
+            "width",
+            "minHeight",
+            "padding",
+            "margin",
+            "gap",
+            "fontSize",
+            "lineHeight",
+            "letterSpacing",
+            "align",
+            "justify",
+            "backgroundColor",
+            "textColor",
+            "opacity"
+          ]
+        },
+        "device": {
+          "type": "string",
+          "enum": [
+            "desktop",
+            "tablet",
+            "mobile"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "nodeId",
+        "property",
+        "device",
+        "value",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

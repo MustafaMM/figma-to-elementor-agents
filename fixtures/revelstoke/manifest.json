@@ -1,0 +1,21 @@
+{
+  "fileKey": "RMALGc1E4swrtOr0j9vOY8",
+  "nodeId": "3:2",
+  "frameName": "Desktop — 1440",
+  "width": 1440,
+  "height": 6430,
+  "expectedSections": 7,
+  "expectedImageAssets": 8,
+  "expectedStaticFallbacks": [
+    "membership form shell",
+    "gallery selected states"
+  ],
+  "expectedDeferredFeatures": [
+    "scroll-driven theme interpolation",
+    "pinned privilege sequence",
+    "parallax",
+    "animated counters",
+    "draggable galleries",
+    "smooth scrolling"
+  ]
+}
