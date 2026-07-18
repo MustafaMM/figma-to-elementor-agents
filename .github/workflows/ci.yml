@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run generate:schemas
+      - run: git diff --exit-code -- schemas
+      - run: npm run check:protocol
+      - run: npm run check:no-paid-ai-api
+      - run: npm test
+      - run: npm run package:plugin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figma-to-elementor-agent
+          path: dist/figma-to-elementor-agent.zip
+
+  wordpress-plugin:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.3']
+    defaults:
+      run:
+        working-directory: wordpress/figma-to-elementor-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer test
+      - run: composer phpcs

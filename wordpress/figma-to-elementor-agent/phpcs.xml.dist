@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="Restricted Figma to Elementor Agent">
+  <description>WordPress coding standards for the restricted operation plugin.</description>
+  <file>figma-to-elementor-agent.php</file>
+  <file>includes</file>
+  <exclude-pattern>vendor/*</exclude-pattern>
+  <rule ref="WordPress-Core"/>
+  <rule ref="WordPress-Docs"/>
+  <arg name="extensions" value="php"/>
+</ruleset>

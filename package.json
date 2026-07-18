@@ -1,0 +1,38 @@
+{
+  "name": "figma-to-elementor-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "generate:schemas": "node tools/generate-schemas.mjs",
+    "check:protocol": "node tools/check-protocol-parity.mjs",
+    "check:no-paid-ai-api": "node tools/check-no-paid-ai-api.mjs",
+    "lint": "eslint .",
+    "lint:php": "node tools/lint-php.mjs",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package:plugin": "node tools/package-plugin.mjs",
+    "check": "npm run lint && npm run lint:php && npm run typecheck && npm run generate:schemas && npm run check:protocol && npm run check:no-paid-ai-api && npm test && npm run package:plugin"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/archiver": "^7.0.0",
+    "@types/node": "^24.10.1",
+    "archiver": "^7.0.1",
+    "eslint": "^9.39.1",
+    "php-parser": "^3.2.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^4.0.14"
+  }
+}
